@@ -24,16 +24,17 @@ SELECT * FROM table
 SELECT column1, column2 FROM table
 SELECT COUNT(*) FROM table
 SELECT COUNT(column_name) FROM table
+
 WHERE Clause
-sql
-Copy code
 SELECT * FROM table WHERE column = 'value'
 SELECT * FROM table WHERE column != 'value'
 SELECT * FROM table WHERE column > 100
 SELECT * FROM table WHERE column < 100
 SELECT * FROM table WHERE column >= 100
 SELECT * FROM table WHERE column <= 100
+
 Supported Operators
+
 = : Equal to
 
 != : Not equal to
@@ -47,6 +48,7 @@ Supported Operators
 <= : Less than or equal to
 
 Limitations
+
 Only single WHERE condition supported (no AND/OR)
 
 String values must be enclosed in single quotes
@@ -54,38 +56,34 @@ String values must be enclosed in single quotes
 Table name is derived from the CSV filename (without .csv extension)
 
 Installation
-Clone this repository:
 
-bash
-Copy code
+1. Clone this repository:
 git clone https://github.com/PavaniVattikolla/mini-sql-engine.git
 cd mini-sql-engine
-Install required dependencies:
-
-bash
-Copy code
+2. Install required dependencies:
 pip install faker
 Python's csv module is built-in; no installation needed.
 
 Setup
 Generate Sample Data
-Run the generator to create sample CSV files:
 
-bash
-Copy code
+Run the generator to create sample CSV files:
 python generate_sample_data.py
+
 This will create:
 
-employees.csv – 50 rows of employee data
+-> data/employees.csv – 50 rows of employee data
 
-products.csv – 30 rows of product data
+-> data/products.csv – 30 rows of product data
+
+Tip: Using data/ folder keeps CSVs separate and organized.
 
 Usage
 Start CLI
-bash
-Copy code
 python cli.py
+
 Commands
+
 LOAD <filepath> – Load a CSV file
 
 SELECT … – Run SQL queries
@@ -95,8 +93,6 @@ HELP – Show commands and grammar
 EXIT / QUIT – Exit the CLI
 
 Examples
-sql
-Copy code
 -- Select all columns
 SELECT * FROM employees
 
@@ -110,7 +106,9 @@ SELECT name, department FROM employees WHERE country = 'USA'
 -- Count rows
 SELECT COUNT(*) FROM employees
 SELECT COUNT(name) FROM employees WHERE department = 'Engineering'
+
 Error Handling
+
 Invalid SQL syntax
 
 Non-existent columns or tables
@@ -122,8 +120,6 @@ Type mismatches in WHERE
 Unsupported SQL operations
 
 Project Structure
-csharp
-Copy code
 mini-sql-engine/
 │
 ├── cli.py                  # Command-line interface
@@ -132,11 +128,14 @@ mini-sql-engine/
 ├── generate_sample_data.py # Sample data generator
 ├── README.md               # Project documentation
 ├── .gitignore
-├── LICENSE                 # Optional license
+├── LICENSE                 # (Add MIT or other license)
 └── data/                   # CSV files
     ├── employees.csv
     └── products.csv
+
+
 Future Enhancements
+
 Support multiple WHERE conditions (AND/OR)
 
 JOIN operations between tables
@@ -152,19 +151,11 @@ Persistent storage for tables
 Automated test suite
 
 Requirements
+
 Python 3.7+
 
 faker library (for sample data generation)
 
 Author
+
 Created as part of the Partnr Network Global Placement Program.
-
-License
-This project is for educational purposes. Include a LICENSE file for MIT or other license.
-
-pgsql
-Copy code
-
-You can directly paste this as your **README.md**.  
-
-If you want, I can also **suggest a proper `.gitignore` update** so your `__pycache__` files don’t get committed. Do you want me to do that too?
