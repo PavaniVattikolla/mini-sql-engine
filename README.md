@@ -1,235 +1,170 @@
 # Mini SQL Database Engine
 
-A simplified, in-memory SQL query engine built from scratch in Python. This project demonstrates the core principles of how databases process queries by implementing a parser and execution engine for basic SQL operations.
+A simplified, in-memory SQL query engine built from scratch in Python.  
+This project demonstrates the core principles of database query processing by implementing a parser and execution engine for basic SQL operations.
+
+---
 
 ## Features
 
 - Load data from CSV files into memory
 - Parse and execute SQL queries
-- Support for SELECT, FROM, WHERE, and COUNT operations
+- Support for `SELECT`, `FROM`, `WHERE`, and `COUNT` operations
 - Interactive command-line interface (REPL)
 - Comprehensive error handling
+- Modular design: parser, engine, CLI separated
+
+---
 
 ## Supported SQL Grammar
 
 ### SELECT Statement
+```sql
 SELECT * FROM table
 SELECT column1, column2 FROM table
 SELECT COUNT(*) FROM table
 SELECT COUNT(column_name) FROM table
- 
-### WHERE Clause
+WHERE Clause
+sql
+Copy code
 SELECT * FROM table WHERE column = 'value'
 SELECT * FROM table WHERE column != 'value'
 SELECT * FROM table WHERE column > 100
 SELECT * FROM table WHERE column < 100
 SELECT * FROM table WHERE column >= 100
 SELECT * FROM table WHERE column <= 100
+Supported Operators
+= : Equal to
 
+!= : Not equal to
 
-### Supported Operators
-- `=` : Equal to
-- `!=` : Not equal to
-- `>` : Greater than
-- `<` : Less than
-- `>=` : Greater than or equal to
-- `<=` : Less than or equal to
+> : Greater than
 
-### Limitations
-- Only single WHERE conditions are supported (no AND/OR)
-- String values in WHERE clause must be enclosed in single quotes
-- Table name is derived from the CSV filename (without .csv extension)
+< : Less than
 
-## Installation
+>= : Greater than or equal to
 
-1. Clone this repository: --------------------------------------------
-git clone <your-repo-url>
+<= : Less than or equal to
+
+Limitations
+Only single WHERE condition supported (no AND/OR)
+
+String values must be enclosed in single quotes
+
+Table name is derived from the CSV filename (without .csv extension)
+
+Installation
+Clone this repository:
+
+bash
+Copy code
+git clone https://github.com/PavaniVattikolla/mini-sql-engine.git
 cd mini-sql-engine
+Install required dependencies:
 
-
-2. Install required dependencies:
+bash
+Copy code
 pip install faker
+Python's csv module is built-in; no installation needed.
 
+Setup
+Generate Sample Data
+Run the generator to create sample CSV files:
 
-(Note: Python's `csv` module is built-in, no installation needed)
-
-## Setup
-
-### Generate Sample Data
-Run the data generator to create sample CSV files for testing:
-
+bash
+Copy code
 python generate_sample_data.py
-
-
 This will create:
-- `employees.csv` - Sample employee data with 50 rows
-- `products.csv` - Sample product data with 30 rows
 
-## Usage
+employees.csv – 50 rows of employee data
 
-### Starting the SQL Engine
+products.csv – 30 rows of product data
 
-Run the CLI application:
-
+Usage
+Start CLI
+bash
+Copy code
 python cli.py
+Commands
+LOAD <filepath> – Load a CSV file
 
+SELECT … – Run SQL queries
 
-### Loading Data
+HELP – Show commands and grammar
 
-When prompted, provide the path to your CSV file:
+EXIT / QUIT – Exit the CLI
 
-Enter CSV file path: employees.csv
+Examples
+sql
+Copy code
+-- Select all columns
+SELECT * FROM employees
 
-### Running Queries
+-- Select specific columns
+SELECT name, age, salary FROM employees
 
-Enter SQL queries at the prompt. Examples:
+-- Filter with WHERE clause
+SELECT * FROM employees WHERE age > 30
+SELECT name, department FROM employees WHERE country = 'USA'
 
-Select all columns
-sql> SELECT * FROM employees
+-- Count rows
+SELECT COUNT(*) FROM employees
+SELECT COUNT(name) FROM employees WHERE department = 'Engineering'
+Error Handling
+Invalid SQL syntax
 
-Select specific columns
-sql> SELECT name, age, salary FROM employees
+Non-existent columns or tables
 
-Filter with WHERE clause
-sql> SELECT * FROM employees WHERE age > 30
-sql> SELECT name, department FROM employees WHERE country = 'USA'
-Count rows
-sql> SELECT COUNT(*) FROM employees
-sql> SELECT COUNT(name) FROM employees WHERE department = 'Engineering'
+Missing CSV files
 
+Type mismatches in WHERE
 
-### Exiting
+Unsupported SQL operations
 
-Type `exit` or `quit` to close the application.
-
-## Project Structure
-
+Project Structure
+csharp
+Copy code
 mini-sql-engine/
 │
-├── parser.py # SQL query parser
-├── engine.py # Query execution engine
-├── cli.py # Command-line interface (REPL)
+├── cli.py                  # Command-line interface
+├── engine.py               # Query execution engine
+├── parser.py               # SQL parser
 ├── generate_sample_data.py # Sample data generator
-├── README.md # This file
-├── .gitignore # Git ignore file
-│
-└── Sample CSV files (generated):
-├── employees.csv
-└── products.csv
+├── README.md               # Project documentation
+├── .gitignore
+├── LICENSE                 # Optional license
+└── data/                   # CSV files
+    ├── employees.csv
+    └── products.csv
+Future Enhancements
+Support multiple WHERE conditions (AND/OR)
 
-## Examples
+JOIN operations between tables
 
-### Example 1: Select All Data
-sql> SELECT * FROM employees
+Additional aggregate functions (SUM, AVG, MIN, MAX)
 
-Output: All rows and columns from the employees table
+ORDER BY and LIMIT
 
-### Example 2: Filter by Condition
-sql> SELECT name, salary FROM employees WHERE salary >= 80000
-Output: Names and salaries of employees earning $80,000 or more
+INSERT, UPDATE, DELETE operations
 
-### Example 3: Count Aggregation
-sql> SELECT COUNT(*) FROM employees WHERE department = 'Engineering'
-Output: Number of employees in Engineering department
+Persistent storage for tables
 
-## Error Handling
+Automated test suite
 
-The engine provides clear error messages for:
-- Invalid SQL syntax
-- Non-existent columns
-- Missing CSV files
-- Type mismatches in WHERE conditions
-- Unsupported SQL operations
+Requirements
+Python 3.7+
 
-## Technical Details
+faker library (for sample data generation)
 
-### Data Structure
-- Data is stored in memory as a list of dictionaries
-- Each dictionary represents a row with column names as keys
+Author
+Created as part of the Partnr Network Global Placement Program.
 
-### Parser Implementation
-- Simple string-based parser using keyword identification
-- Returns structured dictionary with query components
+License
+This project is for educational purposes. Include a LICENSE file for MIT or other license.
 
-### Execution Flow
-1. Parse SQL query string
-2. Load data from CSV (FROM clause)
-3. Apply filtering (WHERE clause)
-4. Apply aggregation (COUNT)
-5. Apply projection (SELECT columns)
-6. Format and display results
+pgsql
+Copy code
 
-## Future Enhancements
+You can directly paste this as your **README.md**.  
 
-Potential improvements for advanced versions:
-- Support for multiple WHERE conditions (AND/OR)
-- JOIN operations between tables
-- Additional aggregate functions (SUM, AVG, MIN, MAX)
-- ORDER BY and LIMIT clauses
-- INSERT, UPDATE, DELETE operations
-- Data persistence
-
-## Requirements
-
-- Python 3.7+
-- faker library (for sample data generation)
-
-## Author
-
-Created as part of the Partnr Network Global Placement Program
-
-## License
-
-This project is for educational purposes.
-
-3. .gitignore
-
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
-venv/
-ENV/
-env/
-.venv
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# CSV Data Files
-*.csv
-
-# Logs
-*.log
-
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Environment variables
-.env
+If you want, I can also **suggest a proper `.gitignore` update** so your `__pycache__` files don’t get committed. Do you want me to do that too?
